@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: alumni-mentorship-connect
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: PGSSL
+        value: "true"
+      - key: SEED_MENTOR_PASSWORD_SUFFIX
+        sync: false
